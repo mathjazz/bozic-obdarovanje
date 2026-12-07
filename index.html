@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Božično obdarovanje</title>
+<meta name="claude:search" content="Družinska spletna aplikacija za dogovor o božičnih darilih. Vsak član napiše svoj seznam želja do 100 evrov, nato drugi prevzamejo želje, ki jih bodo kupili, z omejitvijo 100 evrov na kupca. Praznično oblikovana z nočno zimsko pokrajino, okrašeno smreko, lučkami, snegom in željami v obliki obeskov za darila. Podobno skrivnemu Božičku ali skupnemu seznamu želja.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Great+Vibes&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, family, festive — the evening the family gathers around the tree
+   IDEA: a winter night window scene above, a table of handwritten gift tags tied with twine below
+   PICTURE: decorated fir with gifts on snowy hills under a string of lights, snow falling; each wish a notched gift tag
+   COLOUR and TYPE: pine night, cranberry ribbon, gold lights on snow white; Gloock titles, Great Vibes greeting, Figtree body
+   LAYOUT: night scene band (title left, tree right), cranberry ribbon with tabs, meters as gift cards, column of tags, snowy footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf6,#0c1813);--card:light-dark(#fff,#15241e);--ink:light-dark(#1b1d1c,#eef1ee);--mut:light-dark(#5b625e,#a6b3ac);
+--red:light-dark(#a61c35,#cf3a53);--redd:#7c1225;--pine:light-dark(#1f5a40,#62b58f);--pined:#0d2e22;--gold:#e0ad2e;--line:light-dark(#e6e2d8,#284036);--soft:light-dark(#f4efe4,#1c2e26);
+--flake:light-dark(rgba(31,90,64,.07),rgba(255,255,255,.045))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background-color:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;
+background-image:radial-gradient(circle at 20px 20px,var(--flake) 2.5px,transparent 3px),radial-gradient(circle at 70px 60px,var(--flake) 1.8px,transparent 2.3px);background-size:90px 90px}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+.wrap{max-width:980px;margin:0 auto;position:relative}
+
+/* night scene */
+.top{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 75% 10%,#1d5a45 0%,#0f3528 45%,#08201a 100%)}
+.top::before,.top::after{content:"";position:absolute;inset:-200px 0 0;pointer-events:none;z-index:1;
+background-image:radial-gradient(2.5px 2.5px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 110px 80px,#fff,transparent),radial-gradient(3px 3px at 170px 20px,rgba(255,255,255,.9),transparent),radial-gradient(1.6px 1.6px at 60px 140px,#fff,transparent),radial-gradient(2.4px 2.4px at 140px 170px,rgba(255,255,255,.8),transparent);
+background-size:200px 200px;animation:snow 14s linear infinite;opacity:.75}
+.top::after{background-size:310px 310px;animation-duration:22s;opacity:.45;filter:blur(.6px)}
+@keyframes snow{to{background-position:30px 200px,-20px 200px,15px 200px,-10px 200px,25px 200px}}
+.top::after{animation-name:snow2}@keyframes snow2{to{background-position:-30px 310px,20px 310px,-15px 310px,10px 310px,-25px 310px}}
+@media(prefers-reduced-motion:reduce){.top::before,.top::after{animation:none}}
+.lights{position:absolute;top:0;left:0;width:100%;height:56px;z-index:2}
+#bulbs i{position:absolute;width:10px;height:15px;margin-left:-5px;border-radius:50% 50% 48% 48%/40% 40% 60% 60%;background:radial-gradient(circle at 35% 30%,#fff9,transparent 45%),var(--c);box-shadow:0 0 12px 3px color-mix(in srgb,var(--c) 60%,transparent);animation:tw 2.4s ease-in-out var(--d) infinite alternate}
+#bulbs i::before{content:"";position:absolute;left:2px;top:-4px;width:6px;height:5px;border-radius:1px;background:#3a3a32}
+@keyframes tw{from{opacity:1}to{opacity:.55;box-shadow:0 0 4px 1px color-mix(in srgb,var(--c) 40%,transparent)}}
+@media(prefers-reduced-motion:reduce){#bulbs i{animation:none}}
+.scene{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:end;gap:12px;padding:64px max(5vw,16px) 0}
+.hi{padding-bottom:84px}
+.greet{font:clamp(26px,4vw,36px)/1 "Great Vibes",cursive;color:var(--gold);margin:0 0 6px}
+.top h1{font-size:clamp(36px,6.4vw,58px);text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.top p{margin:12px 0 22px;opacity:.9;max-width:46ch}
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.who span{width:100%;font-weight:600;font-size:14px;color:#f3dfa6}
+.chip{font:600 15px Figtree,sans-serif;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:0 16px 0 12px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;backdrop-filter:blur(2px)}
+.chip::before{content:"";width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8,transparent 40%),var(--c,#cf3a53);box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.chip:nth-of-type(7n+1){--c:#cf3a53}.chip:nth-of-type(7n+2){--c:#e0ad2e}.chip:nth-of-type(7n+3){--c:#3fa77a}.chip:nth-of-type(7n+4){--c:#4f8fd6}.chip:nth-of-type(7n+5){--c:#c15aa8}.chip:nth-of-type(7n+6){--c:#e2793a}.chip:nth-of-type(7n+7){--c:#d9d9d9}
+.chip[aria-pressed=true]{background:#fff;color:var(--redd);border-color:var(--gold);box-shadow:0 0 0 3px rgba(224,173,46,.45),0 0 22px rgba(224,173,46,.45)}
+.tree{width:100%;max-width:440px;justify-self:end;display:block;margin-bottom:-2px}
+.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:90px;z-index:2;display:block}
+.chip:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ribbon with tabs */
+.ribbon{background:var(--red);background:linear-gradient(180deg,#b8223d,#8e1529);position:relative;padding:0 max(5vw,16px);box-shadow:0 6px 18px -8px rgba(0,0,0,.35)}
+.ribbon::before,.ribbon::after{content:"";position:absolute;left:0;right:0;height:3px;background:repeating-linear-gradient(90deg,var(--gold) 0 10px,transparent 10px 16px);opacity:.85}
+.ribbon::before{top:5px}.ribbon::after{bottom:5px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 0}
+.tab{flex:none;font:600 15px Figtree,sans-serif;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35);border-radius:10px;padding:0 18px;min-height:44px;cursor:pointer}
+.tab[aria-selected=true]{background:#fff;color:var(--redd);border-color:#fff;box-shadow:0 3px 0 var(--gold)}
+
+main{flex:1;padding:30px max(5vw,16px) 40px}
+.meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.m{position:relative;background:var(--card);border-radius:16px;padding:16px 18px 16px 70px;box-shadow:0 1px 0 var(--line),0 10px 24px -16px rgba(0,0,0,.35);overflow:hidden}
+.m::before{content:"";position:absolute;left:16px;top:18px;width:38px;height:38px;border-radius:8px;background:linear-gradient(90deg,transparent 15px,var(--gold) 15px 23px,transparent 23px),linear-gradient(0deg,transparent 15px,var(--gold) 15px 23px,transparent 23px),var(--red);box-shadow:inset 0 -6px 0 rgba(0,0,0,.15)}
+.m:nth-child(2)::before{background-color:var(--pine)}
+.m b{display:block;font-size:14px;color:var(--mut);font-weight:600}
+.m .v{font:30px/1.1 Gloock,serif;white-space:nowrap}
+.bar{height:12px;background:var(--soft);border-radius:9px;margin-top:10px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+.bar i{display:block;height:100%;border-radius:9px;transition:width .5s;background:repeating-linear-gradient(-45deg,#c8243f 0 8px,#fff 8px 14px)}
+.bar i.over{background:#7c1225}.bar i.full{background:repeating-linear-gradient(-45deg,var(--gold) 0 8px,#fff3c9 8px 14px)}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+h2{font-size:clamp(30px,4vw,38px);margin:6px 0 10px;display:flex;align-items:center;gap:12px}
+h2::before{content:"";flex:none;width:40px;height:30px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M20 18C14 8 4 6 1 10c4 0 5 4 9 4-3 2-3 6 0 8 2-4 6-3 10-4z' fill='%231f5a40'/%3E%3Cpath d='M20 18c6-10 16-12 19-8-4 0-5 4-9 4 3 2 3 6 0 8-2-4-6-3-10-4z' fill='%232d7a57'/%3E%3Ccircle cx='17' cy='19' r='4' fill='%23c8243f'/%3E%3Ccircle cx='23' cy='20' r='4' fill='%23a61c35'/%3E%3Ccircle cx='20' cy='14.5' r='4' fill='%23d9334f'/%3E%3Ccircle cx='19' cy='13.3' r='1.2' fill='%23fff' opacity='.6'/%3E%3C/svg%3E")}
+h3{font-size:25px;margin:34px 0 12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;padding-bottom:8px;border-bottom:2px dotted var(--line)}
+h3::before{content:"";width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9,transparent 42%),var(--red);box-shadow:0 -4px 0 -1px var(--gold);align-self:center;margin-right:-4px}
+h3 small{font:500 14px Figtree,sans-serif;color:var(--mut)}
+h3 small:last-child{margin-left:auto}
+.note{color:var(--mut);font-size:16px;margin:0 0 18px;max-width:68ch}
+form.add{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;background:var(--card);border-radius:16px;padding:18px;margin-bottom:22px;box-shadow:0 1px 0 var(--line),0 10px 24px -16px rgba(0,0,0,.35);border-top:6px solid var(--red);background-image:linear-gradient(90deg,transparent calc(50% - 4px),rgba(224,173,46,.0) 0)}
+form.add .full{grid-column:1/-1}
+label{font-size:14px;font-weight:600;display:grid;gap:4px}
+input{font:16px Figtree,sans-serif;padding:10px 12px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.btn{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--pine);color:#fff;cursor:pointer;white-space:nowrap;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+:root:not([data-theme=light]) .btn:not(.ghost):not(.red){color:light-dark(#fff,#0c1813)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.red{background:var(--red);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.list{display:grid;gap:12px;filter:drop-shadow(0 1px 0 var(--line)) drop-shadow(0 8px 12px rgba(0,0,0,.12))}
+.tag{position:relative;background:var(--card);clip-path:polygon(30px 0,100% 0,100% 100%,30px 100%,0 50%);border-radius:0 14px 14px 0;padding:14px 18px 14px 54px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.tag::before{content:"";position:absolute;left:22px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.3),0 0 0 3px var(--gold)}
+.tag::after{content:"";position:absolute;right:0;top:0;bottom:0;width:6px;background:repeating-linear-gradient(180deg,var(--red) 0 8px,transparent 8px 12px);opacity:.55}
+.tag.mine{background:linear-gradient(90deg,light-dark(#eaf5ee,#173a2b),var(--card) 60%)}
+.tag.mine::after{background:repeating-linear-gradient(180deg,var(--pine) 0 8px,transparent 8px 12px);opacity:.8}
+.tag.taken{opacity:.6}
+.tag .t{font-weight:600;font-size:17px}
+.tag .d{font-size:14px;color:var(--mut);overflow-wrap:anywhere}
+.tag .d a{color:var(--pine)}
+.price{font:24px Gloock,serif;white-space:nowrap;text-align:right;color:var(--red)}
+.acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--mut)}
+.pill.ok{background:var(--pine);color:#fff}.pill.warn{background:var(--red);color:#fff}
+:root:not([data-theme=light]) .pill.ok{color:light-dark(#fff,#0c1813)}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:24px;color:var(--mut);text-align:center;background:var(--card)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 10px 24px -16px rgba(0,0,0,.35)}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:14px;color:#fff;font-weight:600;background:var(--pined)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.me td{background:var(--soft)}
+.status{position:sticky;bottom:12px;margin:16px auto 0;max-width:520px;background:var(--pined);color:#fff;padding:12px 16px;border-radius:12px;font-weight:500;display:none;border-left:5px solid var(--gold);box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.status.on{display:block}
+body.locked .who,body.locked .ribbon{display:none}
+footer a{color:#f3dfa6}
+.gate{text-align:center;padding:40px 16px}
+.gate h2{margin-bottom:8px;justify-content:center}.gate h2::before{display:none}
+.chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:15px;min-height:44px;cursor:pointer}
+.chk input{width:22px;min-height:22px;accent-color:var(--pine)}
+footer{position:relative;text-align:center;color:#fff;padding:70px 16px 26px;margin-top:20px;background:var(--pined)}
+footer svg{position:absolute;left:0;top:-1px;width:100%;height:60px}
+footer p{margin:0;font:30px/1 "Great Vibes",cursive;color:var(--gold)}
+footer small{display:block;margin-top:8px;opacity:.75;font-size:14px}
+@media(max-width:700px){.scene{grid-template-columns:minmax(0,1fr);padding-top:58px}.hi{padding-bottom:0}.tree{max-width:300px;justify-self:center;margin-top:6px}}
+@media(max-width:600px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tab{padding:0 8px}form.add{grid-template-columns:minmax(0,1fr)}.meters{grid-template-columns:minmax(0,1fr)}.tag{padding-left:48px}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <svg class="lights" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 4 Q50 34 100 4 Q150 34 200 4 Q250 34 300 4 Q350 34 400 4 Q450 34 500 4 Q550 34 600 4 Q650 34 700 4 Q750 34 800 4 Q850 34 900 4 Q950 34 1000 4 Q1050 34 1100 4 Q1150 34 1200 4" fill="none" stroke="#04110c" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  </svg>
+  <div class="lights" id="bulbs" aria-hidden="true"></div>
+  <div class="scene wrap">
+    <div class="hi">
+      <p class="greet">Vesel božič</p>
+      <h1>Božično obdarovanje 2026</h1>
+      <p>Vsak napiše želje zase do 100&nbsp;€, nato vsak prevzame darila za druge v skupni vrednosti 100&nbsp;€.</p>
+      <div class="who" id="who"><span>Kdo si?</span></div>
+    </div>
+    <svg class="tree" viewBox="0 0 440 340" aria-hidden="true">
+      <defs>
+        <radialGradient id="glow"><stop offset="0" stop-color="#ffe9a6" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a6" stop-opacity="0"/></radialGradient>
+        <linearGradient id="tl" x1="0" x2="1"><stop offset="0" stop-color="#2c7a55"/><stop offset=".5" stop-color="#1e6244"/><stop offset=".5" stop-color="#14492f"/><stop offset="1" stop-color="#0f3b26"/></linearGradient>
+        <radialGradient id="orb" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <g id="b"><circle r="9"/><circle r="9" fill="url(#orb)"/></g>
+      </defs>
+      <circle cx="210" cy="180" r="150" fill="url(#glow)"/>
+      <ellipse cx="210" cy="322" rx="190" ry="16" fill="#000" opacity=".22"/>
+      <rect x="196" y="270" width="28" height="44" fill="#5a3520"/><rect x="196" y="270" width="10" height="44" fill="#73472c"/>
+      <path d="M210 150 L320 290 Q210 306 100 290Z" fill="url(#tl)"/>
+      <path d="M210 100 L295 220 Q210 236 125 220Z" fill="url(#tl)"/>
+      <path d="M210 52 L268 152 Q210 166 152 152Z" fill="url(#tl)"/>
+      <path d="M112 286 Q210 300 316 284" fill="none" stroke="#dfeee6" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+      <path d="M134 218 Q210 230 288 216" fill="none" stroke="#dfeee6" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+      <path d="M160 150 Q210 160 262 149" fill="none" stroke="#dfeee6" stroke-width="3.5" stroke-linecap="round" opacity=".75"/>
+      <path d="M150 140 Q215 175 268 150 M132 205 Q220 250 290 212 M108 278 Q215 318 316 280" fill="none" stroke="#e0ad2e" stroke-width="2.2" opacity=".9"/>
+      <use href="#b" x="178" y="160" fill="#cf3a53"/><use href="#b" x="246" y="170" fill="#e0ad2e"/><use href="#b" x="212" y="122" fill="#4f8fd6"/>
+      <use href="#b" x="160" y="236" fill="#e0ad2e"/><use href="#b" x="226" y="248" fill="#cf3a53"/><use href="#b" x="276" y="250" fill="#c15aa8"/>
+      <use href="#b" x="140" y="276" fill="#4f8fd6"/><use href="#b" x="196" y="200" fill="#c15aa8"/><use href="#b" x="262" y="198" fill="#4f8fd6"/><use href="#b" x="296" y="278" fill="#e0ad2e"/>
+      <g transform="translate(210 50)"><path d="M0 -26 L7 -8 L26 -8 L11 4 L17 23 L0 12 L-17 23 L-11 4 L-26 -8 L-7 -8Z" fill="#f2c24b" stroke="#fff3c9" stroke-width="1.5"/><circle r="40" fill="url(#glow)"/></g>
+      <g>
+        <rect x="56" y="268" width="64" height="52" rx="3" fill="#a61c35"/><rect x="56" y="268" width="64" height="52" rx="3" fill="#000" opacity=".0"/><rect x="88" y="268" width="10" height="52" fill="#e0ad2e"/><rect x="56" y="268" width="64" height="12" fill="#c8243f"/><rect x="83" y="268" width="10" height="12" fill="#f2c24b"/>
+        <path d="M88 268 C70 248 60 262 72 268Z M98 268 C116 248 126 262 114 268Z" fill="#f2c24b"/>
+      </g>
+      <g>
+        <rect x="300" y="282" width="60" height="38" rx="3" fill="#2f6fb5"/><rect x="300" y="282" width="60" height="10" fill="#4f8fd6"/><rect x="325" y="282" width="9" height="38" fill="#f4f1e8"/>
+        <path d="M329 282 C314 266 306 278 318 282Z M331 282 C346 266 354 278 342 282Z" fill="#f4f1e8"/>
+      </g>
+      <g>
+        <rect x="246" y="296" width="44" height="26" rx="3" fill="#e0ad2e"/><rect x="246" y="296" width="44" height="8" fill="#f2c24b"/><rect x="264" y="296" width="8" height="26" fill="#a61c35"/>
+      </g>
+      <g><rect x="130" y="298" width="40" height="24" rx="3" fill="#1f5a40"/><rect x="130" y="298" width="40" height="7" fill="#2d7a57"/><rect x="146" y="298" width="7" height="24" fill="#cf3a53"/></g>
+    </svg>
+  </div>
+  <svg class="hills" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 50 Q200 10 420 46 T860 40 T1200 30 V90 H0Z" fill="#dfe9e4" opacity=".55"/>
+    <path d="M0 70 Q260 34 560 66 T1200 58 V90 H0Z" fill="#f4f7f5"/>
+    <path d="M0 78 Q300 58 600 76 T1200 72 V90 H0Z" fill="#fff"/>
+  </svg>
+</header>
+<div class="ribbon">
+  <nav class="tabs wrap" role="tablist" id="tabs">
+    <button class="tab" role="tab" data-v="moje">Moje želje</button>
+    <button class="tab" role="tab" data-v="drugi">Želje drugih</button>
+    <button class="tab" role="tab" data-v="nakup">Moj nakup</button>
+    <button class="tab" role="tab" data-v="pregled">Pregled</button>
+  </nav>
+</div>
+<main><div class="wrap">
+  <div id="view"><p class="note">Nalagam skupne sezname …</p></div>
+  <div class="status" id="status" role="status"></div>
+</div></main>
+<footer>
+  <svg viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1200 V20 Q1050 52 900 26 T600 30 T300 24 T0 30Z" style="fill:var(--bg)"/></svg>
+  <p>Srečno in mirno novo leto</p>
+  <small>Joško, Irena, Tina, Matjaž, Alneja, Miha in Karmen</small>
+  <small><a href="#" data-a="logout">Zamenjaj družinsko geslo</a></small>
+</footer>
+<script type="module">
+import {firebaseConfig} from './firebase-config.js';
+const V='10.14.1', G=`https://www.gstatic.com/firebasejs/${V}/`;
+
+const PEOPLE=[["josko","Joško","dedi"],["irena","Irena","babica"],["tina","Tina",""],["matjaz","Matjaž",""],["alneja","Alneja",""],["miha","Miha",""],["karmen","Karmen",""]];
+const NAME=Object.fromEntries(PEOPLE.map(p=>[p[0],p[1]]));
+const LIMIT=100;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>(Math.round(n*100)/100).toLocaleString('sl-SI',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' €';
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let me=store.get('bo-me'), view=store.get('bo-view')||'moje', wishes=[], ready=false, editId=null, onlyFree=false;
+let gate='load', F=null, fs=null, fam=null, unsub=null, pendingFam=null;
+if(!NAME[me]) me=null;
+
+// ---- family key: password -> PBKDF2 -> secret path segment ----
+async function famKey(pw){
+  const enc=new TextEncoder();
+  const k=await crypto.subtle.importKey('raw',enc.encode(pw.trim()),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode('bozic-obdarovanje-v1'),iterations:200000,hash:'SHA-256'},k,256);
+  return [...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+const wishCol=()=>F.collection(fs,'f',fam,'wishes');
+const wishRef=id=>F.doc(fs,'f',fam,'wishes',id);
+
+// ---- UI wiring ----
+const who=$('#who');
+who.insertAdjacentHTML('beforeend',PEOPLE.map(p=>`<button class="chip" data-p="${p[0]}" aria-pressed="false">${p[1]}</button>`).join(''));
+who.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;me=b.dataset.p;store.set('bo-me',me);editId=null;render()});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;view=b.dataset.v;store.set('bo-view',view);editId=null;render()});
+
+let tmr;function say(t){const s=$('#status');s.textContent=t;s.classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>s.classList.remove('on'),3500)}
+
+const live=()=>wishes.filter(w=>!w.removed);
+const wishSum=p=>live().filter(w=>w.owner===p).reduce((a,w)=>a+w.price,0);
+const coveredSum=p=>live().filter(w=>w.owner===p&&w.takenBy).reduce((a,w)=>a+w.price,0);
+const buySum=p=>wishes.filter(w=>w.takenBy===p).reduce((a,w)=>a+w.price,0);
+const pct=v=>Math.min(100,v/LIMIT*100);
+const barCls=v=>v>LIMIT+0.001?'over':Math.abs(v-LIMIT)<0.01?'full':'';
+const parsePrice=s=>{const n=parseFloat(String(s).replace(/\s|€/g,'').replace(',','.'));return isFinite(n)&&n>0?Math.round(n*100)/100:NaN};
+const safeLink=u=>/^https:\/\//i.test(u||'')?u:'';
+
+function meter(label,v,extra){return `<div class="m"><b>${label}</b><div class="v">${eur(v)} <small style="font:500 15px Figtree;color:var(--mut)">/ ${LIMIT} €</small></div><div class="bar"><i class="${barCls(v)}" style="width:${pct(v)}%"></i></div>${extra?`<div class="note" style="margin:6px 0 0;font-size:14px">${extra}</div>`:''}</div>`}
+
+function render(){
+  document.body.classList.toggle('locked',!!gate);
+  for(const c of who.querySelectorAll('.chip'))c.setAttribute('aria-pressed',c.dataset.p===me);
+  for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-selected',t.dataset.v===view);
+  const v=$('#view');
+  const of=$('#f'),draft=of&&of.dataset.ed===String(editId)?Object.fromEntries(new FormData(of)):null,foc=document.activeElement?.name;
+  try{ paint(v); }finally{
+    const nf=$('#f'); if(nf&&draft){for(const [k,val] of Object.entries(draft)){const i=nf.elements[k];if(i)i.value=val} if(foc&&nf.elements[foc])nf.elements[foc].focus()}
+  }
+}
+function paint(v){
+  if(gate==='load'){v.innerHTML=`<p class="note">Nalagam …</p>`;return}
+  if(gate==='config'){v.innerHTML=`<div class="gate"><h2>Aplikacija še ni nastavljena</h2><p class="note" style="margin:auto">V datoteko firebase-config.js vpiši nastavitve svojega Firebase projekta (navodila so v README.md).</p></div>`;return}
+  if(gate==='offline'){v.innerHTML=`<div class="gate"><h2>Povezave ni</h2><p class="note" style="margin:auto">Ne morem se povezati z bazo. Preveri internetno povezavo in osveži stran.</p></div>`;return}
+  if(gate==='pw'||gate==='create'){
+    v.innerHTML=`<div class="gate"><h2>Družinsko geslo</h2><p class="note" style="margin:0 auto 18px">Vpiši geslo, ki si ga dobil od družine. Na tej napravi ga bo stran zapomnila.</p>
+    <form id="pw" class="add" style="max-width:420px;margin:0 auto;grid-template-columns:minmax(0,1fr);text-align:left">
+    <label>Geslo<input name="pw" type="password" autocomplete="current-password" required minlength="8"></label>
+    <button class="btn" id="pwb">Vstopi</button></form>
+    ${gate==='create'?`<div class="m" style="max-width:420px;margin:16px auto 0;padding-left:18px;text-align:left"><b>S tem geslom še ni družinskega prostora.</b><p class="note" style="margin:6px 0 12px">Če si se zatipkal, poskusi znova. Če nastavljaš aplikacijo prvič, ustvari nov prostor in to geslo pošlji družini.</p><button class="btn red" data-a="create">Ustvari nov družinski prostor</button></div>`:''}</div>`;
+    return}
+  if(!me){v.innerHTML=`<div class="gate"><h2>Najprej izberi svoje ime</h2><p class="note" style="margin:auto">Zgoraj klikni nase. Aplikacija si bo zapomnila izbiro na tej napravi.</p></div>`;return}
+  const ws=wishSum(me),bs=buySum(me),left=LIMIT-bs;
+  let h=`<div class="meters">${meter('Moje želje',ws,ws<LIMIT?`Dodaš lahko še za ${eur(LIMIT-ws)}.`:'Seznam je poln.')}${meter('Kupujem za druge',bs,left>0.001?`Prevzameš lahko še za ${eur(left)}.`:left<-0.001?`Presegel si proračun za ${eur(-left)}.`:'Proračun je porabljen.')}</div>`;
+  if(!ready)h+=`<p class="note">Nalagam skupne sezname …</p>`;
+  else if(view==='moje')h+=viewMine();
+  else if(view==='drugi')h+=viewOthers();
+  else if(view==='nakup')h+=viewBuy();
+  else h+=viewOverview();
+  v.innerHTML=h;
+}
+
+function viewMine(){
+  const mine=live().filter(w=>w.owner===me).sort((a,b)=>a.created-b.created);
+  const ed=mine.find(w=>w.id===editId);
+  let h=`<h2>Moj seznam želja</h2><p class="note">Napiši, kaj bi si želel, skupaj do ${LIMIT} €. Kdo ti bo kaj kupil, ostane skrivnost.</p>
+  <form class="add" id="f" data-ed="${esc(String(editId))}"><label class="full">Želja<input name="title" required maxlength="120" placeholder="npr. knjiga, šal, vstopnica" value="${esc(ed?.title)}"></label>
+  <label>Približna cena (€)<input name="price" required inputmode="decimal" placeholder="25" value="${ed?esc(String(ed.price).replace('.',',')):''}"></label>
+  <label>Povezava (neobvezno)<input name="link" type="url" maxlength="500" placeholder="https://…" value="${esc(ed?.link)}"></label>
+  <label class="full">Opomba (velikost, barva …)<input name="note" maxlength="200" value="${esc(ed?.note)}"></label>
+  <div class="row full"><button class="btn">${ed?'Shrani spremembe':'Dodaj željo'}</button>${ed?'<button type="button" class="btn ghost" data-a="cancel">Prekliči</button>':''}</div></form>`;
+  h+=mine.length?`<div class="list">${mine.map(w=>`<div class="tag mine"><div><div class="t">${esc(w.title)}</div><div class="d">${w.note?esc(w.note)+' · ':''}${safeLink(w.link)?`<a href="${esc(w.link)}" target="_blank" rel="noopener">povezava</a>`:''}</div></div><div class="price">${eur(w.price)}</div>
+  <div class="acts"><button class="btn ghost" data-a="edit" data-id="${esc(w.id)}">Uredi</button><button class="btn ghost" data-a="del" data-id="${esc(w.id)}">Odstrani</button></div></div>`).join('')}</div>`
+  :`<div class="empty">Tvoj seznam je še prazen. Dodaj prvo željo zgoraj.</div>`;
+  return h;
+}
+
+function wishTag(w){
+  const link=safeLink(w.link)?`<a href="${esc(w.link)}" target="_blank" rel="noopener">povezava</a>`:'';
+  const d=[w.note?esc(w.note):'',link].filter(Boolean).join(' · ');
+  let act;
+  if(!w.takenBy)act=`<button class="btn" data-a="take" data-id="${esc(w.id)}">Kupim jaz</button>`;
+  else if(w.takenBy===me)act=`<span class="pill ok">Kupuješ ti</span><button class="btn ghost" data-a="drop" data-id="${esc(w.id)}">Sprosti</button>`;
+  else act=`<span class="pill">Kupuje ${esc(NAME[w.takenBy]||'nekdo')}</span>`;
+  return `<div class="tag ${w.takenBy===me?'mine':w.takenBy?'taken':''}"><div><div class="t">${esc(w.title)}</div>${d?`<div class="d">${d}</div>`:''}</div><div class="price">${eur(w.price)}</div><div class="acts">${act}</div></div>`;
+}
+
+function viewOthers(){
+  let h=`<h2>Želje drugih</h2><p class="note">Prevzemi želje, ki jih boš kupil. Skupaj jih lahko prevzameš za ${LIMIT} €, za eno ali več oseb.</p>
+  <label class="chk"><input type="checkbox" id="free" ${onlyFree?'checked':''}> Pokaži samo še proste želje</label>`;
+  for(const [k,n,r] of PEOPLE){ if(k===me)continue;
+    let ws=live().filter(w=>w.owner===k).sort((a,b)=>a.created-b.created);
+    const tot=wishSum(k),cov=coveredSum(k);
+    if(onlyFree)ws=ws.filter(w=>!w.takenBy);
+    h+=`<h3>${esc(n)}${r?` <small>(${r})</small>`:''}<small>pokrito ${eur(cov)} od ${eur(tot)}</small></h3>`;
+    h+=ws.length?`<div class="list">${ws.map(wishTag).join('')}</div>`:`<div class="empty">${onlyFree&&tot?'Vse želje so že prevzete.':'Še ni napisal(a) želja.'}</div>`;
+  }
+  return h;
+}
+
+function viewBuy(){
+  const mine=wishes.filter(w=>w.takenBy===me).sort((a,b)=>a.owner.localeCompare(b.owner));
+  let h=`<h2>Moj nakupovalni seznam</h2><p class="note">Darila, ki si jih prevzel. Označi, ko je darilo kupljeno.</p>`;
+  if(!mine.length)return h+`<div class="empty">Nisi še prevzel nobene želje. Poglej zavihek »Želje drugih«.</div>`;
+  h+=`<div class="list">${mine.map(w=>`<div class="tag mine"><div><div class="t">${esc(w.title)} <span class="pill">za ${esc(NAME[w.owner]||'?')}</span></div>${w.note?`<div class="d">${esc(w.note)}</div>`:''}${w.removed?'<div class="d" style="color:var(--red)">Oseba je to željo odstranila s seznama. Če je še nisi kupil, jo sprosti.</div>':''}</div><div class="price">${eur(w.price)}</div>
+  <div class="acts"><label class="chk"><input type="checkbox" data-a="bought" data-id="${esc(w.id)}" ${w.bought?'checked':''}> Kupljeno</label><button class="btn ghost" data-a="drop" data-id="${esc(w.id)}">Sprosti</button></div></div>`).join('')}</div>`;
+  return h;
+}
+
+function viewOverview(){
+  const rows=PEOPLE.map(([k,n])=>{const ws=wishSum(k),cov=coveredSum(k),bs=buySum(k);
+    return `<tr class="${k===me?'me':''}"><td>${esc(n)}</td><td class="n">${eur(ws)}</td><td class="n">${k===me?'skrivnost':eur(cov)}</td><td class="n">${eur(bs)}</td><td>${bs>=LIMIT-0.01&&bs<=LIMIT+0.01?'<span class="pill ok">nakup popoln</span>':bs>LIMIT?'<span class="pill warn">nad proračunom</span>':`še ${eur(LIMIT-bs)}`}</td></tr>`}).join('');
+  const all=live().reduce((a,w)=>a+w.price,0),cov=live().filter(w=>w.takenBy).reduce((a,w)=>a+w.price,0);
+  return `<h2>Pregled družine</h2><p class="note">Skupaj je napisanih želj za ${eur(all)}, prevzetih pa za ${eur(cov)}. Cilj: vsak napiše ${LIMIT} € želja in kupi za ${LIMIT} €.</p>
+  <table class="stack"><thead><tr><th>Oseba</th><th class="n">Želje</th><th class="n">Prevzeto zanj/zanjo</th><th class="n">Kupuje</th><th>Stanje</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+// ---- actions ----
+class Msg extends Error{}
+document.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(e.target.id==='pw'){
+    const b=$('#pwb');b.disabled=true;b.textContent='Preverjam …';
+    try{
+      const k=await famKey(String(new FormData(e.target).get('pw')));
+      const s=await F.getDoc(F.doc(fs,'f',k,'meta','ok'));
+      if(s.exists())enter(k); else {pendingFam=k;gate='create';render()}
+    }catch(err){fail(err);b.disabled=false;b.textContent='Vstopi'}
+    return}
+  if(e.target.id!=='f')return;
+  const f=new FormData(e.target),title=String(f.get('title')).trim(),price=parsePrice(f.get('price')),link=String(f.get('link')||'').trim(),note=String(f.get('note')||'').trim();
+  if(!title)return say('Vpiši, kaj si želiš.');
+  if(isNaN(price))return say('Vpiši ceno kot število, npr. 25 ali 19,90.');
+  if(link&&!safeLink(link))return say('Povezava mora začeti s https://');
+  const other=live().filter(w=>w.owner===me&&w.id!==editId).reduce((a,w)=>a+w.price,0);
+  if(other+price>LIMIT+0.001)return say(`Skupaj bi presegel ${LIMIT} €. Ostane ti še ${eur(LIMIT-other)}.`);
+  try{
+    if(editId){await F.updateDoc(wishRef(editId),{title,price,link,note});say('Shranjeno.')}
+    else{await F.addDoc(wishCol(),{owner:me,title,price,link,note,takenBy:null,bought:false,removed:false,created:Date.now()});say('Želja dodana.')}
+    editId=null;e.target.reset();e.target.dataset.ed='x';render();
+  }catch(err){fail(err)}
+});
+
+document.addEventListener('change',async e=>{
+  if(e.target.id==='free'){onlyFree=e.target.checked;render();return}
+  if(e.target.dataset.a==='bought'){try{await F.updateDoc(wishRef(e.target.dataset.id),{bought:e.target.checked})}catch(err){fail(err)}}
+});
+
+document.addEventListener('click',async e=>{
+  const lo=e.target.closest('[data-a=logout]');
+  if(lo){e.preventDefault();unsub?.();unsub=null;fam=null;wishes=[];ready=false;store.del('bo-fam');gate='pw';render();return}
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const a=b.dataset.a,id=b.dataset.id;
+  if(a==='create'){b.disabled=true;try{await F.setDoc(F.doc(fs,'f',pendingFam,'meta','ok'),{created:Date.now()});enter(pendingFam);say('Družinski prostor je ustvarjen. Geslo pošlji družini.')}catch(err){fail(err);b.disabled=false}return}
+  if(a==='cancel'){editId=null;render();return}
+  if(a==='edit'){editId=id;render();$('#f input')?.focus();return}
+  const w=wishes.find(x=>x.id===id);if(!w)return;
+  b.disabled=true;
+  try{
+    const ref=wishRef(id);
+    if(a==='del'){
+      if(b.dataset.sure!=='1'){b.dataset.sure='1';b.disabled=false;b.textContent='Res odstranim?';b.classList.add('red');return}
+      await F.runTransaction(fs,async tx=>{const s=await tx.get(ref);if(!s.exists())return;if(s.data().takenBy)tx.update(ref,{removed:true});else tx.delete(ref)});
+      say('Želja odstranjena.');
+    }else if(a==='take'){
+      if(buySum(me)+w.price>LIMIT+0.001){say(`Ta želja bi presegla tvoj proračun. Prevzameš lahko še za ${eur(LIMIT-buySum(me))}.`);b.disabled=false;return}
+      await F.runTransaction(fs,async tx=>{const s=await tx.get(ref);const d=s.data();
+        if(!s.exists()||d.removed)throw new Msg('Te želje ni več.');
+        if(d.takenBy)throw new Msg(`To bo kupil(a) že ${NAME[d.takenBy]||'nekdo drug'}.`);
+        tx.update(ref,{takenBy:me,bought:false})});
+      say(`Prevzel si: ${w.title}`);
+    }else if(a==='drop'){
+      if(w.removed)await F.deleteDoc(ref); else await F.updateDoc(ref,{takenBy:null,bought:false});
+      say('Želja je spet prosta.');
+    }
+  }catch(err){fail(err);b.disabled=false}
+});
+
+function fail(err){
+  if(err instanceof Msg)return say(err.message);
+  console.error(err);
+  if(err?.code==='permission-denied')return say('Baza je zavrnila spremembo. Preveri geslo ali pravila v Firebase.');
+  if(err?.code==='unavailable')return say('Ni povezave z bazo. Poskusi znova čez trenutek.');
+  say('Shranjevanje ni uspelo. Poskusi znova.');
+}
+
+function clean(d){const x=d.data()||{};return{id:d.id,owner:String(x.owner||''),title:String(x.title||''),price:Number(x.price)||0,link:String(x.link||''),note:String(x.note||''),takenBy:NAME[x.takenBy]?x.takenBy:null,bought:!!x.bought,removed:!!x.removed,created:Number(x.created)||0}}
+
+function enter(k){
+  fam=k;store.set('bo-fam',k);gate=null;ready=false;render();
+  const t=setTimeout(()=>{if(!ready)say('Seznamov še ne morem doseči. Preveri povezavo.')},10000);
+  unsub=F.onSnapshot(wishCol(),s=>{wishes=s.docs.map(clean).filter(w=>NAME[w.owner]);ready=true;clearTimeout(t);render()},
+    err=>{clearTimeout(t);ready=true;render();fail(err)});
+}
+
+(()=>{const cols=['#ff4d6a','#ffd34d','#5fe0a0','#6fb6ff','#ff9a4d'];let h='',k=0;for(let g=0;g<12;g++)for(const t of [.2,.5,.8]){h+=`<i style="left:${(g+t)/12*100}%;top:${4+60*t*(1-t)}px;--c:${cols[k%5]};--d:${(k%7)*.35}s"></i>`;k++}$('#bulbs').innerHTML=h})();
+render();
+(async()=>{
+  if(!firebaseConfig||!firebaseConfig.apiKey||firebaseConfig.apiKey.startsWith('VPIŠI')){gate='config';render();return}
+  try{
+    const [app,auth,store_]=await Promise.all([import(G+'firebase-app.js'),import(G+'firebase-auth.js'),import(G+'firebase-firestore.js')]);
+    F=store_;
+    const a=app.initializeApp(firebaseConfig);
+    fs=F.getFirestore(a);
+    await auth.signInAnonymously(auth.getAuth(a));
+  }catch(err){console.error(err);gate='offline';render();return}
+  const saved=store.get('bo-fam');
+  if(saved&&/^[0-9a-f]{64}$/.test(saved))enter(saved); else {gate='pw';render()}
+})();
+</script>
+</body>
+</html>

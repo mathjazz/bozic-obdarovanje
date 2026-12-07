@@ -1,0 +1,37 @@
+rules_version = '2';
+// Podatki so v /f/{fam}/..., kjer je {fam} 64-mestni ključ, izračunan iz
+// družinskega gesla. Seznama družin ni mogoče brati, zato brez gesla
+// podatkov ni mogoče najti.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function famOk(fam) { return fam.size() == 64; }
+    function people() { return ['josko','irena','tina','matjaz','alneja','miha','karmen']; }
+
+    match /f/{fam}/meta/{id} {
+      allow get: if signedIn();
+      allow create: if signedIn() && famOk(fam) && id == 'ok'
+                    && request.resource.data.keys().hasOnly(['created']);
+    }
+
+    match /f/{fam}/wishes/{id} {
+      function exists_() { return exists(/databases/$(database)/documents/f/$(fam)/meta/ok); }
+      function valid(d) {
+        return d.keys().hasOnly(['owner','title','price','link','note','takenBy','bought','removed','created'])
+          && d.owner in people()
+          && d.title is string && d.title.size() > 0 && d.title.size() <= 120
+          && d.price is number && d.price > 0 && d.price <= 100
+          && d.link is string && d.link.size() <= 500
+          && d.note is string && d.note.size() <= 200
+          && (d.takenBy == null || d.takenBy in people())
+          && d.bought is bool && d.removed is bool
+          && d.created is number;
+      }
+      allow read: if signedIn() && famOk(fam) && exists_();
+      allow create: if signedIn() && famOk(fam) && exists_() && valid(request.resource.data);
+      allow update: if signedIn() && exists_() && valid(request.resource.data)
+                    && request.resource.data.owner == resource.data.owner;
+      allow delete: if signedIn() && exists_();
+    }
+  }
+}
